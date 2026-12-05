@@ -1,0 +1,56 @@
+{
+  "name": "can2go",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/security/check-bundle-secrets.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "check:bundle": "node scripts/security/check-bundle-secrets.mjs",
+    "db:local": "bash scripts/db/local.sh",
+    "test:db": "bash scripts/db/local.sh reset && vitest run --config vitest.db.config.mts",
+    "test:race": "bash scripts/db/race-loop.sh",
+    "test:e2e": "playwright test && playwright test -c playwright.a11y.config.ts",
+    "make-admin": "node --env-file-if-exists=.env.local scripts/make-admin.mjs",
+    "db:seed": "node scripts/seed.mjs",
+    "audit:rls": "bash scripts/audit/rls-audit.sh",
+    "perf:db": "bash scripts/perf/run-db.sh",
+    "perf:http": "node scripts/perf/http.mjs",
+    "demo:clear": "node --env-file-if-exists=.env.local scripts/demo-clear.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/big-shoulders": "5.3.0",
+    "@fontsource-variable/figtree": "5.3.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
+    "lucide-react": "1.81.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/pg": "8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "pg": "8.23.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
