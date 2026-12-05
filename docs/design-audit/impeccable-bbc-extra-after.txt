@@ -1,0 +1,111 @@
+# Impeccable detect (after), 4.11.1, telemetry off
+# URL scans against next dev on 127.0.0.1:3302 with placeholder Supabase env
+
+## URL /dev/ui/staff-board-done at 1280x800
+exit 0
+
+## URL /dev/ui/account-unpaid at 1280x800
+exit 0
+
+## URL /dev/ui/staff-customer-unpaid at 1280x800
+exit 0
+
+## URL /dev/ui/order-ready-toast at 1280x800
+exit 0
+
+## URL /dev/ui/staff-menu at 1280x800
+exit 0
+
+## URL /dev/ui/staff-customer at 1280x800
+exit 0
+
+## URL /dev/ui/staff-order at 1280x800
+exit 0
+
+## URL /dev/ui/checkout-credit at 1280x800
+exit 0
+
+## URL /dev/ui/staff-payments-record at 1280x800
+exit 0
+
+## URL /dev/ui/menu-search at 1280x800
+exit 0
+
+## URL /dev/ui/staff-activity at 1280x800
+exit 0
+
+## URL /dev/ui/staff-report-orders at 1280x800
+exit 0
+
+## URL /dev/ui/staff-report-credit at 1280x800
+exit 0
+
+## URL /dev/ui/order-pending at 1280x800
+exit 0
+
+## URL /dev/ui/order-completed at 1280x800
+exit 0
+
+## URL /dev/ui/order-cancelled at 1280x800
+exit 0
+
+## URL /dev/ui/menu-pinned at 1280x800
+exit 0
+
+## URL /register at 1280x800
+exit 0
+
+## URL /dev/ui/staff-board-done at 360x740
+exit 0
+
+## URL /dev/ui/account-unpaid at 360x740
+exit 0
+
+## URL /dev/ui/staff-customer-unpaid at 360x740
+exit 0
+
+## URL /dev/ui/order-ready-toast at 360x740
+exit 0
+
+## URL /dev/ui/staff-menu at 360x740
+exit 0
+
+## URL /dev/ui/staff-customer at 360x740
+exit 0
+
+## URL /dev/ui/staff-order at 360x740
+exit 0
+
+## URL /dev/ui/checkout-credit at 360x740
+exit 0
+
+## URL /dev/ui/staff-payments-record at 360x740
+exit 0
+
+## URL /dev/ui/menu-search at 360x740
+exit 0
+
+## URL /dev/ui/staff-activity at 360x740
+exit 0
+
+## URL /dev/ui/staff-report-orders at 360x740
+exit 0
+
+## URL /dev/ui/staff-report-credit at 360x740
+exit 0
+
+## URL /dev/ui/order-pending at 360x740
+exit 0
+
+## URL /dev/ui/order-completed at 360x740
+exit 0
+
+## URL /dev/ui/order-cancelled at 360x740
+exit 0
+
+## URL /dev/ui/menu-pinned at 360x740
+exit 0
+
+## URL /register at 360x740
+exit 0
+

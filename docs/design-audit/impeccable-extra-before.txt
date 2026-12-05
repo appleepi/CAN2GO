@@ -1,0 +1,139 @@
+# Impeccable detect (before), 4.11.1, telemetry off
+# repo: before tree; URL scans against next dev on 127.0.0.1:3311 with placeholder Supabase env
+
+## (extra screens; the source scan is in the main file)
+exit 0
+
+## URL /dev/ui/staff-board-done at 1280x800
+
+http://127.0.0.1:3311/dev/ui/staff-board-done
+  [side-tab] border-left: 6px + border-radius: 12px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+  [nested-cards] Card inside card (and 1 more)
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+  [nested-cards] Card inside card (and 1 more)
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+  [nested-cards] Card inside card
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+  [nested-cards] Card inside card (and 3 more)
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+
+5 anti-patterns found.
+exit 2
+
+## URL /dev/ui/account-unpaid at 1280x800
+
+http://127.0.0.1:3311/dev/ui/account-unpaid
+  [nested-cards] Card inside card
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/staff-customer-unpaid at 1280x800
+
+http://127.0.0.1:3311/dev/ui/staff-customer-unpaid
+  [nested-cards] Card inside card
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/order-ready-toast at 1280x800
+
+http://127.0.0.1:3311/dev/ui/order-ready-toast
+  [side-tab] border-left: 6px + border-radius: 12px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/staff-menu at 1280x800
+exit 0
+
+## URL /dev/ui/staff-customer at 1280x800
+exit 0
+
+## URL /dev/ui/staff-order at 1280x800
+exit 0
+
+## URL /dev/ui/checkout-credit at 1280x800
+exit 0
+
+## URL /dev/ui/staff-payments-record at 1280x800
+exit 0
+
+## URL /dev/ui/menu-search at 1280x800
+exit 0
+
+## URL /dev/ui/staff-activity at 1280x800
+exit 0
+
+## URL /dev/ui/staff-report-orders at 1280x800
+exit 0
+
+## URL /dev/ui/staff-report-credit at 1280x800
+exit 0
+
+## URL /dev/ui/staff-board-done at 360x740
+
+http://127.0.0.1:3311/dev/ui/staff-board-done
+  [nested-cards] Card inside card (and 3 more)
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/account-unpaid at 360x740
+
+http://127.0.0.1:3311/dev/ui/account-unpaid
+  [nested-cards] Card inside card
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/staff-customer-unpaid at 360x740
+
+http://127.0.0.1:3311/dev/ui/staff-customer-unpaid
+  [nested-cards] Card inside card
+    → Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/order-ready-toast at 360x740
+
+http://127.0.0.1:3311/dev/ui/order-ready-toast
+  [side-tab] border-left: 6px + border-radius: 12px
+    → A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.
+
+1 anti-pattern found.
+exit 2
+
+## URL /dev/ui/staff-menu at 360x740
+exit 0
+
+## URL /dev/ui/staff-customer at 360x740
+exit 0
+
+## URL /dev/ui/staff-order at 360x740
+exit 0
+
+## URL /dev/ui/checkout-credit at 360x740
+exit 0
+
+## URL /dev/ui/staff-payments-record at 360x740
+exit 0
+
+## URL /dev/ui/menu-search at 360x740
+exit 0
+
+## URL /dev/ui/staff-activity at 360x740
+exit 0
+
+## URL /dev/ui/staff-report-orders at 360x740
+exit 0
+
+## URL /dev/ui/staff-report-credit at 360x740
+exit 0

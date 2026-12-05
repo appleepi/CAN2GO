@@ -1,0 +1,106 @@
+# Impeccable detect (before), 4.11.1, telemetry off
+# URL scans against next dev on 127.0.0.1:3302 with placeholder Supabase env
+
+## Source scan: app components lib
+
+274 files scanned with regex matching only (.css, .ts, .tsx).
+Rules that need a parsed page (tiny-text, low-contrast and other element rules) did not run on them; findings are an undercount, not a clean bill of health.
+For the full check, scan the running dev server (npx impeccable detect http://localhost:PORT) or a static site's built .html.
+exit 0
+
+## URL / at 1280x800
+exit 0
+
+## URL /login at 1280x800
+exit 0
+
+## URL /cart at 1280x800
+exit 0
+
+## URL /dev/ui/menu at 1280x800
+exit 0
+
+## URL /dev/ui/menu-sheet at 1280x800
+exit 0
+
+## URL /dev/ui/cart at 1280x800
+exit 0
+
+## URL /dev/ui/checkout at 1280x800
+exit 0
+
+## URL /dev/ui/order-processing at 1280x800
+exit 0
+
+## URL /dev/ui/order-ready at 1280x800
+exit 0
+
+## URL /dev/ui/orders at 1280x800
+exit 0
+
+## URL /dev/ui/staff-board at 1280x800
+exit 0
+
+## URL /dev/ui/staff-board-hand-over-cash at 1280x800
+exit 0
+
+## URL /dev/ui/staff-orders at 1280x800
+exit 0
+
+## URL /dev/ui/staff-payments at 1280x800
+exit 0
+
+## URL /dev/ui/staff-report-sales at 1280x800
+exit 0
+
+## URL /dev/ui/staff-report-top-dishes at 1280x800
+exit 0
+
+## URL / at 360x740
+exit 0
+
+## URL /login at 360x740
+exit 0
+
+## URL /cart at 360x740
+exit 0
+
+## URL /dev/ui/menu at 360x740
+exit 0
+
+## URL /dev/ui/menu-sheet at 360x740
+exit 0
+
+## URL /dev/ui/cart at 360x740
+exit 0
+
+## URL /dev/ui/checkout at 360x740
+exit 0
+
+## URL /dev/ui/order-processing at 360x740
+exit 0
+
+## URL /dev/ui/order-ready at 360x740
+exit 0
+
+## URL /dev/ui/orders at 360x740
+exit 0
+
+## URL /dev/ui/staff-board at 360x740
+exit 0
+
+## URL /dev/ui/staff-board-hand-over-cash at 360x740
+exit 0
+
+## URL /dev/ui/staff-orders at 360x740
+exit 0
+
+## URL /dev/ui/staff-payments at 360x740
+exit 0
+
+## URL /dev/ui/staff-report-sales at 360x740
+exit 0
+
+## URL /dev/ui/staff-report-top-dishes at 360x740
+exit 0
+

@@ -1,0 +1,571 @@
+  CARAGA STATE UNIVERSITY
+
+COLLEGE OF COMPUTING AND INFORMATION SCIENCES
+
+  CSC 106 – SOFTWARE ENGINEERING 1
+
+LABORATORY 5
+
+SYSTEM REQUIREMENTS SPECIFICATION (SRS)
+
+  CAN2GO
+
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Document Information            | Entry                                                                       |
++===================================+=============================================================================+
+|   Academic Year / Semester        | 2026–2027 / 1st Semester                                                    |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Section                         | ABJI1                                                                       |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Instructor                      | Elbert S. Moyon                                                             |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Project Team                    | CAN2GO                                                                      |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Members                         | Alyzza Marie D. Lusica, Kent Jirome P. Magallanes, Andrea Nicole F. Jabagat |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Version                         | v1.0                                                                        |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Date                            | October 6, 2026                                                             |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Status                          | Initial Draft / For Submission                                              |
++-----------------------------------+-----------------------------------------------------------------------------+
+
+Document Control
+
+Revision History
+
++-------------+--------------+-------------+----------------------------------------------+----------------+
+|   Version   |   Date       | Author(s)   |   Description                                | Status         |
++=============+==============+=============+==============================================+================+
+|   0.1       |   10/02/2026 | CAN2GO Team |   Initial draft based on Labs 1, 2, 3 and 4. | Draft          |
++-------------+--------------+-------------+----------------------------------------------+----------------+
+|   1.0       |   10/07/2026 | CAN2GO Team |   Completed SRS requirements.                | For Submission |
++-------------+--------------+-------------+----------------------------------------------+----------------+
+| 1.1         |   11/18/2026 | CAN2GO Team |   Revise                                     | For Submission |
++-------------+--------------+-------------+----------------------------------------------+----------------+
+
+Approval / Review Record
+
++-----------------------------------+---------------------------+-----------------+-----------------+
+|   Role                            | Name                      | Signature       | Date            |
++===================================+===========================+=================+=================+
+|   Project Leader / Representative | Alyzza Marie D. Lusica    |                 | 10/07/2026      |
++-----------------------------------+---------------------------+-----------------+-----------------+
+|   Team Member                     | Kent Jirome P. Magallanes |                 | 10/07/2026      |
++-----------------------------------+---------------------------+-----------------+-----------------+
+|   Team Member                     | Adrea Nicole F. Jabagat   |                 | 10/07/2026      |
++-----------------------------------+---------------------------+-----------------+-----------------+
+|   Instructor                      | Elbert S. Moyon           | ____________    | ____________    |
++-----------------------------------+---------------------------+-----------------+-----------------+
+
+Table of Contents
+
+1.  Introduction
+
+2.  Overall Description
+
+3.  Functional Requirements
+
+4.  Non-Functional Requirements
+
+5.  External Interface Requirements
+
+6.  Data Requirements
+
+7.  Business Rules and Constraints
+
+8.  Assumptions and Dependencies
+
+9.  Requirements Traceability
+
+10. Appendices
+
+1. Introduction
+
+1.1 Purpose
+
+The main purpose of the study is to solve the problem of long lines and waiting times in canteens. It aims to create a web-based ordering system that makes ordering food easier and faster. It will include features like viewing the menu, placing orders, and tracking payments. The goal is to make the ordering process more organized and convenient for students and canteen staff.
+
+1.2 Scope
+
+CAN2GO will manage canteen food ordering, menu browsing, order processing, staff monitoring, payment tracking, and notifications in one web-based system.
+
+Included: menu browsing, food ordering, order management, staff dashboard, payment/credit tracking, notifications, user interfaces for students and staff, and basic system testing.
+
+Not included: food delivery outside the canteen, management of other restaurants or businesses, advanced payment gateway integration, accounting/payroll management, native mobile app, and features not related to canteen ordering.
+
+1.3 Definitions, Acronyms, and Abbreviations
+
++----------------------------------+-------------------------------------+
+| Term                             |   Meaning                           |
++==================================+=====================================+
+| SRS                              |   System Requirements Specification |
++----------------------------------+-------------------------------------+
+| SDLC                             |   Software Development Life Cycle   |
++----------------------------------+-------------------------------------+
+| FR                               |   Functional Requirement            |
++----------------------------------+-------------------------------------+
+| NFR                              |   Non-Functional Requirement        |
++----------------------------------+-------------------------------------+
+| RBAC                             |   Role-Based Access Control         |
++----------------------------------+-------------------------------------+
+| ERD                              |   Entity Relationship Diagram       |
++----------------------------------+-------------------------------------+
+| DFD                              |   Data Flow Diagram                 |
++----------------------------------+-------------------------------------+
+
+1.4 References
+
+  Laboratory Worksheet 1 – Project Charter
+
+  Laboratory Worksheet 2 – SDLC Phase Matrix
+
+  Laboratory Worksheet 4 – Requirements Catalog
+
+1.5 Document Overview
+
+The CAN2GO project is a web-based canteen ordering system designed to reduce long lines and waiting times. It aims to make food ordering easier and faster for students while helping canteen staff manage orders and payments. The document covers the different stages of system development, including planning, requirements analysis, design, implementation, testing, deployment, and maintenance.
+
+2. Overall Description
+
+2.1 Product Perspective
+
+CAN2GO is a web-based system that helps students order food from the canteen more easily. Students can browse the menu and place their orders, while canteen staff can manage orders through a dashboard and track payments. The system is designed to make the canteen ordering process faster, easier, and more organized.
+
+2.2 Product Functions
+
+• Menu browsing and food availability
+
+• Student registration and records
+
+• Online food ordering
+
+• Order processing and monitoring
+
+• Payment and credit tracking
+
+• Order history and canteen reports
+
+• Staff dashboard and notifications
+
+2.3 User Classes and Characteristics
+
++---------------------+------------------------------------------------------+----------------------------------------------------------+----------------+
+|   User              |   Description                                        | Responsibilities                                         | Access         |
++=====================+======================================================+==========================================================+================+
+|   Owner/Admin/Staff |   Manages the canteen system and daily transactions. | Manage menu, orders, payments, and reports.              | Full           |
++---------------------+------------------------------------------------------+----------------------------------------------------------+----------------+
+|   Customer          |   Orders food through the system.                    | Browse menu, check availability, and place orders.       | Customer       |
++---------------------+------------------------------------------------------+----------------------------------------------------------+----------------+
+|   System Support/IT |   Maintains the technical side of the system.        | Manage database, hosting, backups, and technical issues. | Technical      |
++---------------------+------------------------------------------------------+----------------------------------------------------------+----------------+
+
+2.3 User Stories and Acceptance Criteria
+
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+|   ID        | Role             | User Story                                                                                           |   Acceptance Criteria                                            |   Priority  |
++=============+==================+======================================================================================================+==================================================================+=============+
+|   US-01     | Student/Customer | As a student, I want to browse the menu so that I can see the available food.                        |   The menu shows available food items and their details.         |   High      |
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+|   US-02     | Student/Customer | As a student, I want to place an order so that I can order food without waiting in a long line.      |   A valid order is successfully recorded in the system.          |   High      |
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+|   US-03     | Student/Customer | As a student, I want to check my order status so that I know if my order is ready.                   |   The system displays the current order status.                  |   High      |
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+|   US-04     | Staff            | As a staff member, I want to manage orders so that I can prepare and process student orders.         |   Order details are saved and can be updated by staff.           |   High      |
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+|   US-05     | Staff            | As a staff member, I want to track payments or credits so that I can keep payment records organized. |   Payment or credit details are properly recorded.               |   High      |
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+|   US-06     | Admin/Staff      | As an admin or staff member, I want to view reports so that I can monitor canteen activities.        |   Reports display the stored order, payment, and system records. |   Medium    |
++-------------+------------------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+-------------+
+
+2.4 Operating Environment
+
+  ---------------------------------------------------------------------------------------------------
+  Element                             Description
+  ----------------------------------- ---------------------------------------------------------------
+  Hardware                            Desktop/laptop computers and smartphones/tablets.
+
+  Software                            Web browser, CAN2GO web application, and relational database.
+
+  Network                             Internet connection.
+
+  Other                               Responsive web pages for common screen sizes.
+  ---------------------------------------------------------------------------------------------------
+
+2.5 Design and Implementation Constraints
+
+Limited development time and budget; limited to the agreed CAN2GO scope; dependent on internet and hosting; data accuracy depends on correct staff encoding; responsive web system only.
+
+2.6 Assumptions and Dependencies – Overview
+
+The canteen staff and students will use the system. Menu, food availability, order, and payment information must be available and correctly entered. Students need internet access to use the system. Hosting and database services must be available.
+
+3. Functional Requirements
+
+These requirements are based mainly on the project requirements and scope of CAN2GO. They cover menu browsing, food ordering, order management, payment tracking, staff dashboard, and notifications.
+
+3.1 Functional Requirements Register
+
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+|   ID     |   Story  |   Requirement                                                                               | Source    |   Priority |   Verification  |
++==========+==========+=============================================================================================+===========+============+=================+
+|   FR-01  |   US-01  |   The system shall allow students to browse the canteen menu and view available food items. | Lab 4     |   High     |   Test          |
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+|   FR-02  |   US-02  |   The system shall allow students to place food orders through the web-based system.        | Lab 4     |   High     |   Test          |
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+|   FR-03  |   US-03  |   The system shall allow students to view and track their order status.                     | Lab 4     |   High     |   Test          |
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+|   FR-04  |   US-04  |   The system shall allow staff to manage and update student orders.                         | Lab 2 & 4 |   High     |   Demonstration |
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+|   FR-05  |   US-05  |   The system shall allow staff to record and track payment or credit information.           | Lab 2 & 4 |   High     |   Test          |
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+|   FR-06  |   US-06  |   The system shall provide a staff dashboard and generate basic canteen activity reports.   | Lab 2 & 4 |   Medium   |   Demonstration |
++----------+----------+---------------------------------------------------------------------------------------------+-----------+------------+-----------------+
+
+3.2 Functional Requirement Details
+
+FR-01 – Menu Browsing and Food Availability
+
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Field                           | Entry                                                                       |
++===================================+=============================================================================+
+|   Requirement ID                  | FR-01                                                                       |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Name                            | Menu Browsing and Food Availability                                         |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Description                     | Students can view the canteen menu, food details, and current availability. |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Actor(s)                        | Student/Customer                                                            |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Preconditions                   | The menu and food information are available in the system.                  |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Trigger                         | Student selects the menu function.                                          |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Main Behavior                   | The system displays available food items and their details.                 |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Exception                       | Show an error or message when menu information is unavailable.              |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Inputs                          | Food name, price, category, and availability.                               |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Outputs                         | Displayed menu and food availability.                                       |
++-----------------------------------+-----------------------------------------------------------------------------+
+|   Acceptance / Verification       | Test the function and compare the result with the requirement.              |
++-----------------------------------+-----------------------------------------------------------------------------+
+
+FR-02 – Food Ordering
+
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Field                           | Entry                                                                                      |
++===================================+============================================================================================+
+|   Requirement ID                  | FR-02                                                                                      |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Name                            | Food Ordering                                                                              |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Description                     | Students can select food items and place orders through the system.                        |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Actor(s)                        | Student/Customer                                                                           |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Preconditions                   | Student can access the system and selected food items are available.                       |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Trigger                         | Student selects the order function.                                                        |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Main Behavior                   | The student selects food items, confirms the order, and the system saves the order.        |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Exception                       | Show an error or prevent the order when information is missing or the food is unavailable. |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Inputs                          | Selected food items, quantity, and order information.                                      |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Outputs                         | Saved order, order confirmation, and order status.                                         |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+|   Acceptance / Verification       | Test the function and compare the result with the requirement.                             |
++-----------------------------------+--------------------------------------------------------------------------------------------+
+
+FR-03 – Order Management
+
+  --------------------------------------------------------------------------------------------------------
+  Field                               Entry
+  ----------------------------------- --------------------------------------------------------------------
+  Requirement ID                      FR-03
+
+  Name                                Order Management
+
+  Description                         Staff can view, process, and update student orders.
+
+  Actor(s)                            Staff
+
+  Preconditions                       Orders are available in the system.
+
+  Trigger                             Staff selects the order management function.
+
+  Main Behavior                       Staff views orders and updates their status as they are processed.
+
+  Exception                           Show an error when the order cannot be updated.
+
+  Inputs                              Order details and order status.
+
+  Outputs                             Updated order status and saved order information.
+
+  Acceptance / Verification           Test the function and compare the result with the requirement.
+  --------------------------------------------------------------------------------------------------------
+
+FR-04 – Order Processing and Payment
+
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Field                           | Entry                                                                                     |
++===================================+===========================================================================================+
+|   Requirement ID                  | FR-04                                                                                     |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Name                            | Order Processing and Payment                                                              |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Description                     | Staff can process student orders and record payment or credit information.                |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Actor(s)                        | Staff                                                                                     |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Preconditions                   | Staff is logged in and order records are available.                                       |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Trigger                         | Staff selects the order or payment function.                                              |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Main Behavior                   | Staff can view orders, update order status, and record payment or credit details.         |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Exception                       | Show an error or prevent saving when information is missing or the action is not allowed. |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Inputs                          | Order, student, food, quantity, and payment information.                                  |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Outputs                         | Saved order, updated status, payment record, or confirmation.                             |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+|   Acceptance / Verification       | Test the function and compare the result with the requirement.                            |
++-----------------------------------+-------------------------------------------------------------------------------------------+
+
+FR-05 – Order Status and Notifications
+
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Field                           | Entry                                                                                        |
++===================================+==============================================================================================+
+|   Requirement ID                  | FR-05                                                                                        |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Name                            | Order Status and Notifications                                                               |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Description                     | The system can update order status and provide notifications to students about their orders. |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Actor(s)                        | Student/Customer, Staff                                                                      |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Preconditions                   | An order has been placed and is available in the system.                                     |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Trigger                         | Staff updates the order status.                                                              |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Main Behavior                   | The system updates the order status and sends or displays a notification to the student.     |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Exception                       | Show an error when the order status cannot be updated.                                       |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Inputs                          | Order details and order status.                                                              |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Outputs                         | Updated order status and notification.                                                       |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+|   Acceptance / Verification       | Test the function and compare the result with the requirement.                               |
++-----------------------------------+----------------------------------------------------------------------------------------------+
+
+FR-06 – Canteen Reports
+
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Field                           | Entry                                                                                |
++===================================+======================================================================================+
+|   Requirement ID                  | FR-06                                                                                |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Name                            | Canteen Reports                                                                      |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Description                     | Admin or staff can view reports based on stored order, payment, and canteen records. |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Actor(s)                        | Admin/Staff                                                                          |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Preconditions                   | User is logged in and records are available.                                         |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Trigger                         | User selects the reports function.                                                   |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Main Behavior                   | The system displays reports using the available canteen records.                     |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Exception                       | Show an error when records are unavailable or the user is not authorized.            |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Inputs                          | Order, payment, menu, and other canteen information.                                 |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Outputs                         | Generated canteen reports.                                                           |
++-----------------------------------+--------------------------------------------------------------------------------------+
+|   Acceptance / Verification       | Test the function and compare the result with the requirement.                       |
++-----------------------------------+--------------------------------------------------------------------------------------+
+
+4. Non-Functional Requirements
+
++-------------+---------------+-------------------------------------------------------------------------------------+--------------------------------+-------------------+
+|   ID        |   Category    | Requirement                                                                         |   Measure / Target             |   Verification    |
++=============+===============+=====================================================================================+================================+===================+
+|   NFR-01    |   Performance | Menu and order information should load quickly for users.                           |   ≤ 2 seconds                  |   Test            |
++-------------+---------------+-------------------------------------------------------------------------------------+--------------------------------+-------------------+
+|   NFR-02    |   Security    | Only authorized staff/admin accounts can access management functions.               |   Unauthorized access rejected |   Test/Inspection |
++-------------+---------------+-------------------------------------------------------------------------------------+--------------------------------+-------------------+
+|   NFR-03    |   Reliability | The system should properly save orders and prevent lost or duplicate order records. |   Zero duplicate orders        |   Test            |
++-------------+---------------+-------------------------------------------------------------------------------------+--------------------------------+-------------------+
+|   NFR-04    |   Usability   | The system should be easy to use on common browsers and different screen sizes.     |   Mobile, tablet, desktop      |   Demonstration   |
++-------------+---------------+-------------------------------------------------------------------------------------+--------------------------------+-------------------+
+
+5. External Interface Requirements
+
+5.1 User Interface
+
+The system should have pages for menu browsing, food search, ordering, order tracking, payments, notifications, and reports. Staff/admin pages should only be available to authorized users.
+
+5.2 Hardware Interface
+
+No special hardware is required.
+
+5.3 Software Interface
+
+The system will use a web browser, web application, and relational database. Exact development tools may be selected during design.
+
+5.4 Communication Interface
+
+An internet or network connection is needed to access and use CAN2GO.
+
+6. Data Requirements
+
++-----------------------+---------------------------------------------------+----------------------------------------+
+| Entity                |   Main Information                                | Use                                    |
++=======================+===================================================+========================================+
+| Student/Customer      |   ID, name, contact, account details              | Student registration and order history |
++-----------------------+---------------------------------------------------+----------------------------------------+
+| Food/Menu             |   ID, name, category, price, availability         | Menu and food availability             |
++-----------------------+---------------------------------------------------+----------------------------------------+
+| Order                 |   ID, student, food items, quantity, date, status | Food ordering and order tracking       |
++-----------------------+---------------------------------------------------+----------------------------------------+
+| Payment               |   ID, order, amount, status, balance              | Payment/credit monitoring              |
++-----------------------+---------------------------------------------------+----------------------------------------+
+| Notification          |   ID, order, message, status, date                | Order updates and notifications        |
++-----------------------+---------------------------------------------------+----------------------------------------+
+| User                  |   ID, account, role                               | Access control                         |
++-----------------------+---------------------------------------------------+----------------------------------------+
+| Report                |   ID, report type, date, records                  | Canteen activity monitoring            |
++-----------------------+---------------------------------------------------+----------------------------------------+
+
+7. Business Rules and Constraints
+
+• Students can place an order only when the selected food items are available.
+
+• An order should have a status such as pending, processing, ready, or completed.
+
+• Staff should update the order status as the order is processed.
+
+• Payment or credit information should be recorded correctly.
+
+• Only authorized staff/admin accounts should access management functions.
+
+• Students should be able to view their order status and receive order notifications.
+
+• Internet connection is required to access the web-based CAN2GO system.
+
+• Delivery outside the canteen, accounting/payroll, native mobile app, social media integration, and other features outside the agreed scope are not include
+
+8. Assumptions and Dependencies
+
++-----------------------------------+------------------------------------------------------------------------------+
+|   Item                            | Assumption / Dependency                                                      |
++===================================+==============================================================================+
+|   Canteen Staff                   | They will use the system and follow the agreed ordering process.             |
++-----------------------------------+------------------------------------------------------------------------------+
+|   Data                            | They will use the system and follow the agreed ordering process.             |
++-----------------------------------+------------------------------------------------------------------------------+
+|   Students/Customers              | They have a device and internet connection to use the system.                |
++-----------------------------------+------------------------------------------------------------------------------+
+|   Policies                        | Food prices, availability, and payment rules are properly defined.           |
++-----------------------------------+------------------------------------------------------------------------------+
+|   Hosting/Database                | The CAN2GO system and database are available.                                |
++-----------------------------------+------------------------------------------------------------------------------+
+|   Development                     | The project is completed within the course schedule and available resources. |
++-----------------------------------+------------------------------------------------------------------------------+
+
+9. Requirements Traceability
+
++-----------+-------------------------------------------------------------------+---------------------+---------------+------------+-------------+
+|   Need ID |   Stakeholder Need                                                |   Requirement ID(s) | Evidence      |   Priority |   Status    |
++===========+===================================================================+=====================+===============+============+=============+
+|   SN-01   |   Student needs to view available food and menu information.      |   FR-02, NFR-04     | Lab 4         |   Must     |   Validated |
++-----------+-------------------------------------------------------------------+---------------------+---------------+------------+-------------+
+|   SN-02   |   Student needs an easier way to order food and avoid long lines. |   FR-03, NFR-03     | Lab 2 / Lab 4 |   Must     |   Validated |
++-----------+-------------------------------------------------------------------+---------------------+---------------+------------+-------------+
+|   SN-03   |   Staff needs to manage orders and track payments.                |   FR-04, FR-05      | Lab 2 / Lab 4 |   Must     |   Validated |
++-----------+-------------------------------------------------------------------+---------------------+---------------+------------+-------------+
+|   SN-04   |   Canteen needs to monitor activities and view reports.           |   FR-06, NFR-02     | Lab 2 / Lab 4 |   Should   |   Validated |
++-----------+-------------------------------------------------------------------+---------------------+---------------+------------+-------------+
+
+9.1 Requirement Status
+
+The requirements are based on the CAN2GO project scope and SDLC activities. They may still be updated if the instructor, canteen staff, or project team approves a change.
+
+9.2 Change Control
+
+Major changes should be discussed by the team and checked for effects on the scope, schedule, design, database, and testing.
+
+10. Appendices
+
+Appendix A – Requirements Elicitation Evidence
+
+The project may use interviews or surveys with canteen staff and students to gather system requirements. The gathered information will be used to identify needed features such as menu browsing, food ordering, order management, payment tracking, and notifications.
+
+Appendix B – Supporting Models
+
+The ERD, DFD, use case diagram, wireframes/UI designs, and database schema will be prepared and included in the succeeding project activities.
+
+Appendix C – Glossary
+
++-----------------------------------+--------------------------------------------------------------------------------+
+| Term                              | Meaning                                                                        |
++===================================+================================================================================+
+| Menu                              | A list of food items available in the canteen.                                 |
++-----------------------------------+--------------------------------------------------------------------------------+
+| Availability                      | Shows whether a food item is available to order.                               |
++-----------------------------------+--------------------------------------------------------------------------------+
+| Order/Order Status                | A request made by a student to buy food from the canteen.                      |
+|                                   |                                                                                |
+|                                   | Shows the current progress of an order, such as pending, processing, or ready. |
++-----------------------------------+--------------------------------------------------------------------------------+
+| Payment                           | The amount paid or recorded for a student's order.                             |
++-----------------------------------+--------------------------------------------------------------------------------+
+| Dashboard                         | A page where staff can view and manage orders and other system information.    |
++-----------------------------------+--------------------------------------------------------------------------------+
+
+SRS Quality Assurance Checklist
+
++----------------------------------------------------+----------------------+------------------------+
+|   Criterion                                        |   Yes / No           | Evidence               |
++====================================================+======================+========================+
+|   Every requirement has a unique ID.               |   Yes                | FR/NFR IDs are listed. |
++----------------------------------------------------+----------------------+------------------------+
+|   Functional requirements are clearly stated.      |   Yes                | Section 3.             |
++----------------------------------------------------+----------------------+------------------------+
+|   NFRs are measurable/verifiable.                  |   Yes                | Section 4.             |
++----------------------------------------------------+----------------------+------------------------+
+|   Requirements match project scope.                |   Yes                | CAN2GO project scope.  |
++----------------------------------------------------+----------------------+------------------------+
+|   Requirements can be traced to user needs.        |   Yes                | Section 9.             |
++----------------------------------------------------+----------------------+------------------------+
+|   Assumptions and dependencies are documented.     |   Yes                | Section 8.             |
++----------------------------------------------------+----------------------+------------------------+
+|   Interfaces and data requirements are documented. |   Yes                | Sections 5 and 6.      |
++----------------------------------------------------+----------------------+------------------------+
+|   Business rules are identified.                   |   Yes                | Section 7.             |
++----------------------------------------------------+----------------------+------------------------+
+
+Submission Checklist
+
+☐ Complete applicable SRS sections.
+
+☐ Check requirement IDs and cross-references.
+
+☐ Check requirements are clear and testable.
+
+☐ Update Table of Contents in Word.
+
+☐ Proofread the document.
+
+☐ Complete the QA checklist.
+
+☐ Record final version and date.
+
+☐ Keep evidence of team contributions.

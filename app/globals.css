@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (plan §11, BBC Cafe theme D-108). Every colour in the app comes
+ * from here. Tailwind's default palette and type scale are switched off
+ * (`initial`), so off-brand values can't creep in. The same hex values are
+ * listed with their contrast ratios in lib/design/tokens.ts, and a unit test
+ * keeps the two equal.
+ *
+ * From the cafe's own identity: the logo's cream paper, ink black and red; the
+ * space's amber wood slats and banana leaves; the lounge's yellow, orange and
+ * pink. Red is the action colour (a deeper red where text sits on it or it is
+ * text); the stub-yellow ticket is the one bold element; stub is never text on
+ * a light background.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Neutrals: the logo's cream and black */
+  --color-ink: #1f1f1f;
+  --color-muted: #5a5243;
+  --color-canvas: #eee3c7; /* the logo's cream: the page */
+  --color-paper: #fffcf5; /* cards, sheets, tables: a warm white, one step above the cream */
+  --color-well: #e5d8b6; /* sunken areas: segmented tabs */
+  --color-white: #ffffff; /* text on red, leaf, chili and ink */
+  --color-line: #e8dec6;
+  --color-line-strong: #8a7f6c;
+
+  /* Brand */
+  --color-red: #fd3333; /* the logo's red: the logo, large type and marks on ink; never small text */
+  --color-red-deep: #bf1d24; /* actions: buttons (white text), links, the selected nav item */
+  --color-red-deeper: #9a171c; /* pressed / hover */
+  --color-stub: #ffca3a; /* the ticket and the Ready moment: the lounge's yellow */
+  --color-slat: #c47a2c; /* the wood slat wall: decoration on ink only */
+  --color-focus: #1f5fd6;
+
+  /* Status chip pairs: text on a light tint, always with an icon and a word. */
+  --color-amber: #7a4d00;
+  --color-amber-tint: #fff1cc;
+  --color-achuete: #a63a0a;
+  --color-achuete-tint: #fdede4;
+  --color-leaf: #2e6a1f; /* banana leaf: Ready, success, "on" */
+  --color-leaf-tint: #e2efd3;
+  --color-muted-tint: #ddd5c4;
+  --color-chili: #a3231a;
+  --color-chili-tint: #fde6e1;
+
+  /* The food palette from the cafe's lounge and stalls (D-108): category
+     identity only, never a status. */
+  --color-mango: #765000;
+  --color-mango-tint: #ffe7a3;
+  --color-wood: #8a4512;
+  --color-wood-tint: #f7ddbf;
+  --color-kiwi: #48661a;
+  --color-kiwi-tint: #e3f0c6;
+  --color-orange: #a33d00;
+  --color-orange-tint: #ffddc4;
+  --color-coffee: #6b4430;
+  --color-coffee-tint: #ebdccf;
+  --color-pink: #a8155e;
+  --color-pink-tint: #ffd9ea;
+
+  /* Fonts are self-hosted via @fontsource (imported in app/layout.tsx). */
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Big Shoulders Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+
+  /* Type scale (rem, 16 px base): 0.875 / 1 / 1.125 / 1.375 / 1.75 / 2.5,
+     plus the pickup number on the ticket at 4.5–6 rem. */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.1;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 1.1;
+  --text-ticket: 4.5rem;
+  --text-ticket--line-height: 0.9;
+  --text-ticket-lg: 6rem;
+  --text-ticket-lg--line-height: 0.9;
+
+  /* Reading measure: under 72 characters of Figtree at 16 px. */
+  --max-width-prose: 36rem;
+  /* The same measure for 14 px text (about 75 characters). */
+  --max-width-prose-sm: 31rem;
+
+  /*
+   * Elevation (D-104). Depth follows hierarchy, not decoration: the higher a
+   * surface sits, the longer and softer its shadow. Every shadow is tinted
+   * with a warm espresso brown (rgb 58 42 20), never neutral grey, so it
+   * belongs to the cream page (D-108). Each level stacks a tight contact shadow with a softer
+   * ambient one, which is what makes a surface read as lifted.
+   *   well     sunken areas below the canvas: segmented tabs
+   *   shadow-1 resting: lists, tables, forms, info tiles, secondary buttons
+   *   shadow-2 raised: things you pick up or act on (specials, board cards,
+   *            order cards); also a stuck category bar
+   *   shadow-3 lifted: hover on raised cards, the sticky header, menus, toasts
+   *   shadow-4 modal: dialogs and sheets
+   *   shadow-up the bottom bars (cart, staff phone nav) cast upwards
+   *   shadow-press primary buttons: an inner top highlight + a red contact
+   * The ticket has its own paper shadow (.ticket-outline, below).
+   */
+  --shadow-*: initial;
+  --shadow-1: 0 1px 2px rgb(58 42 20 / 0.06), 0 1px 3px -1px rgb(58 42 20 / 0.06);
+  --shadow-2: 0 1px 2px rgb(58 42 20 / 0.07), 0 3px 6px -2px rgb(58 42 20 / 0.08), 0 10px 18px -8px rgb(58 42 20 / 0.12);
+  --shadow-3: 0 1px 2px rgb(58 42 20 / 0.08), 0 6px 12px -4px rgb(58 42 20 / 0.12), 0 18px 32px -12px rgb(58 42 20 / 0.2);
+  --shadow-4: 0 2px 4px rgb(58 42 20 / 0.08), 0 14px 28px -8px rgb(58 42 20 / 0.2), 0 36px 72px -18px rgb(58 42 20 / 0.34);
+  --shadow-up: 0 -1px 2px rgb(58 42 20 / 0.05), 0 -8px 20px -10px rgb(58 42 20 / 0.18);
+  --shadow-press: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(154 23 28 / 0.35), 0 3px 6px -3px rgb(154 23 28 / 0.3);
+  --inset-shadow-*: initial;
+  --inset-shadow-well: inset 0 1px 3px rgb(58 42 20 / 0.08), inset 0 0 0 1px rgb(58 42 20 / 0.04);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    /* Browser surfaces carry the brand too (D-106, D-108): ink checkboxes and
+       radios (a choice is a state, not an action), a red caret; stub-yellow
+       selection with ink text (10.80:1), the one place stub sits under text
+       on a light page. */
+    accent-color: var(--color-ink);
+    caret-color: var(--color-red-deep);
+  }
+
+  ::selection {
+    background-color: var(--color-stub);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Big Shoulders has an optical-size axis: big numbers get the display cut. */
+  .font-display {
+    font-optical-sizing: auto;
+  }
+
+  /* One visible focus style everywhere: 2 px focus blue with an offset (§11). */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Fields sit slightly below the surface (D-104): a faint inner shadow at the
+     top. It goes into Tailwind's inset-shadow slot, so the ring-1 border that
+     each field already has still draws on top of it. */
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"]),
+  select,
+  textarea {
+    --tw-inset-shadow: inset 0 1px 2px rgb(58 42 20 / 0.07);
+  }
+}
+
+/*
+ * Lift (D-104): a raised card that can be tapped rises one level on hover
+ * (shadow-2 → shadow-3, 1 px up) and settles when pressed. The movement is
+ * only for people who haven't asked for reduced motion; they get the shadow
+ * change alone, instantly (see the reduced-motion rule below).
+ */
+@utility lift {
+  transition-property: box-shadow, transform, background-color;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+  @media (hover: hover) {
+    &:hover {
+      --tw-shadow: var(--shadow-3);
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-1px);
+      }
+    }
+  }
+  &:active {
+    --tw-shadow: var(--shadow-1);
+    transform: none;
+  }
+}
+
+/*
+ * A row that scrolls sideways on phones (category chips, today's specials):
+ * no scrollbar, and the edge that has more content fades out, so the overflow
+ * reads as intentional. ScrollRow (components/ui/scroll-row.tsx) sets
+ * data-more-start / data-more-end from the scroll position. Keyboard focus
+ * stays clear of the fades (scroll-padding). From 768 px the row wraps, so
+ * nothing is hidden and there is nothing to scroll.
+ */
+@layer components {
+  .scroll-row {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 3rem;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-row[data-more-start] {
+    --fade-start: 2.5rem;
+  }
+  .scroll-row[data-more-end] {
+    --fade-end: 2.5rem;
+  }
+  @media (min-width: 48rem) {
+    .scroll-row {
+      flex-wrap: wrap;
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  /*
+   * The menu board (D-106, D-108): the cafe's black steel frame. It owns the
+   * top of the customer pages (header, status line, the menu's and the sign-in
+   * pages' titles) and today's specials tiles. Text on it is white (16.48:1),
+   * white/75 for secondary lines (≈10:1), stub yellow for prices and the open
+   * dot (10.80:1) or the logo's red for large lettering (4.47:1, large text
+   * only). Focus rings on it are stub yellow: the blue ring is 2.88:1 on ink.
+   */
+  .board {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .board :focus-visible {
+    outline-color: var(--color-stub);
+  }
+
+  /*
+   * The slat wall (D-108): the amber wood slats behind the cafe's "BBC"
+   * letters, stained dark so the board's type keeps its contrast. Behind the
+   * menu and sign-in titles and the footer. The texture is a hand-made tile
+   * (public/brand/slat-wall.svg: four slats of slightly different stain,
+   * grooves, a lit edge, a little grain) on a layer under the content; the
+   * element itself stays solid ink. On the lightest tone (#463625): white
+   * 11.57:1, white/75 7.32:1, stub 7.58:1, the logo's red 3.14:1 (large
+   * lettering only). Print drops it.
+   */
+  .slat-wall {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-ink);
+  }
+
+  .slat-wall::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("/brand/slat-wall.svg");
+    background-size: 4.5rem 6rem;
+    pointer-events: none;
+  }
+
+  @media print {
+    .slat-wall::before {
+      display: none;
+    }
+  }
+
+  /* A menu-board leader: dots from the dish name to its price, like a printed
+     menu. Decoration only (aria-hidden); it shrinks away when space is short. */
+  .menu-leader {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    align-self: baseline;
+    height: 0.25rem;
+    margin-inline: 0.5rem;
+    background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1.25px);
+    background-size: 0.375rem 0.25rem;
+    background-repeat: repeat-x;
+    background-position: left center;
+  }
+
+  /* The category glyph on a specials tile sits in a shallow tinted well. */
+  .glyph-well {
+    box-shadow:
+      inset 0 1px 3px rgb(58 42 20 / 0.16),
+      inset 0 -1px 0 rgb(255 255 255 / 0.7);
+  }
+
+  /*
+   * Sticky bars (D-104): the header gets its shadow only once the page has
+   * scrolled (data-scrolled). When the menu's category bar is pinned under it,
+   * that bar carries the shadow instead, so the two read as one layer.
+   */
+  .sticky-bar {
+    transition: box-shadow 160ms ease-out;
+  }
+  .sticky-bar[data-scrolled] {
+    box-shadow: var(--shadow-3);
+  }
+  html:has([data-pinned]) .sticky-bar[data-scrolled] {
+    box-shadow: none;
+  }
+}
+
+/* A new order slides into the board (§11 "motion only when something changes"). */
+@keyframes board-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+.board-arrive {
+  animation: board-arrive 320ms ease-out;
+}
+
+/* prefers-reduced-motion: changes are instant (the Ready flip, the board slide-in). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: #fff;
+  }
+
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  /* Paper has no elevation: receipts and reports print flat. */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+  }
+}
+
+/*
+ * Receipts (§5.7): an 80 mm thermal layout (one narrow column, 12 px type,
+ * about 72 mm printable) and an A4 layout. The receipt page writes the @page
+ * size for the chosen paper. Rules between sections are dashed, like a till
+ * slip; nothing is wider than the paper (long names and references wrap).
+ */
+@layer components {
+  .receipt {
+    width: 100%;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+  .receipt-80 {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .receipt-a4 {
+    max-width: 150mm;
+    margin-inline: auto;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .receipt-rule {
+    border-top: 1px dashed var(--color-line-strong);
+  }
+  .receipt-rule-top {
+    border-top: 1px solid var(--color-ink);
+  }
+  @media print {
+    .receipt {
+      color: #000;
+    }
+  }
+}
+
+/*
+ * The claim-stub ticket (§11): the only notched shape in the app. Two
+ * half-circle notches at mid-height are cut out with a mask, so the page
+ * shows through whatever the background is. The wrapper draws a 1 px hairline
+ * that follows the cut (drop-shadow follows the mask; a border would not).
+ * Then two warm drop-shadows lift it off the page like a paper stub (D-104):
+ * a tight contact shadow and a longer soft one, both following the notches.
+ * The tint is a brown, not ink, because the stub is yellow paper.
+ */
+@layer components {
+  .ticket-outline {
+    filter: drop-shadow(1px 0 0 var(--color-line)) drop-shadow(-1px 0 0 var(--color-line))
+      drop-shadow(0 1px 0 var(--color-line)) drop-shadow(0 -1px 0 var(--color-line))
+      drop-shadow(0 1px 1px rgb(74 52 8 / 0.18)) drop-shadow(0 10px 14px rgb(74 52 8 / 0.17));
+  }
+  @media print {
+    .ticket-outline {
+      filter: none;
+    }
+  }
+
+  .ticket-notched {
+    --notch: 0.875rem;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+}
