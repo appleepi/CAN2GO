@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="96" viewBox="0 0 72 96">
+  <!-- The cafe's amber slat wall, stained dark for the menu board (D-108).
+       Four slats of slightly different stain, dark grooves, a faint lit edge
+       and a little grain. Lightest tone #463625: white 11.57:1, red 3.14:1. -->
+  <rect width="72" height="96" fill="#181614"/>
+  <rect x="0" width="14" height="96" fill="#3B2E21"/>
+  <rect x="18" width="14" height="96" fill="#41321F"/>
+  <rect x="36" width="14" height="96" fill="#3D2F20"/>
+  <rect x="54" width="14" height="96" fill="#433423"/>
+  <g fill="#463625">
+    <rect x="0" width="1" height="96"/>
+    <rect x="18" width="1" height="96"/>
+    <rect x="36" width="1" height="96"/>
+    <rect x="54" width="1" height="96"/>
+  </g>
+  <g stroke="#000" stroke-opacity="0.14" stroke-width="0.75" fill="none">
+    <path d="M5 0v40M5 52v44M10 0v96"/>
+    <path d="M23 0v96M28 10v70"/>
+    <path d="M41 0v60M41 70v26M46 0v96"/>
+    <path d="M59 20v76M64 0v96"/>
+  </g>
+</svg>
